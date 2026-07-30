@@ -6,11 +6,11 @@ import toast, { Toaster } from "react-hot-toast";
 import Cookies from "js-cookie";
 import axios from "axios";
 
-export const utils_service = "http://localhost:5001";
-export const auth_service = "http://localhost:5000";
-export const user_service = "http://localhost:5002";
-export const job_service = "http://localhost:5003";
-export const payment_service = "http://localhost:5004";
+export const utils_service = "https://hireheaven-utils-pxb3.onrender.com";
+export const auth_service ="https://hireheaven-auth-3j8a.onrender.com";
+export const user_service = "https://hireheaven-user-93s8.onrender.com";
+export const job_service =  "https://hireheaven-job-grqi.onrender.com";
+export const payment_service = "https://hireheaven-payment-u04q.onrender.com";
 
 const AppContext = createContext<AppContextType | undefined>(undefined);
 
