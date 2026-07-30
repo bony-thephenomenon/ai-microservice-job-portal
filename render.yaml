@@ -1,0 +1,118 @@
+services:
+  - type: keyvalue
+    name: hireheaven-redis
+    plan: free
+    ipAllowList: []
+
+  - type: web
+    name: hireheaven-auth
+    runtime: docker
+    dockerfilePath: ./services/auth/Dockerfile
+    dockerContext: ./services/auth
+    plan: free
+    envVars:
+      - key: PORT
+        value: 5000
+      - key: DB_URL
+        sync: false
+      - key: JWT_SEC
+        sync: false
+      - key: UPLOAD_SERVICE
+        sync: false
+      - key: Kafka_Broker
+        sync: false
+      - key: Kafka_Key
+        sync: false
+      - key: Kafka_Secret
+        sync: false
+      - key: Frontend_Url
+        sync: false
+      - key: Redis_url
+        fromService:
+          name: hireheaven-redis
+          type: keyvalue
+          property: connectionString
+
+  - type: web
+    name: hireheaven-utils
+    runtime: docker
+    dockerfilePath: ./services/utils/Dockerfile
+    dockerContext: ./services/utils
+    plan: free
+    envVars:
+      - key: PORT
+        value: 5001
+      - key: CLOUD_NAME
+        sync: false
+      - key: API_KEY
+        sync: false
+      - key: API_SECRET
+        sync: false
+      - key: Kafka_Broker
+        sync: false
+      - key: Kafka_Key
+        sync: false
+      - key: Kafka_Secret
+        sync: false
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+      - key: API_KEY_GEMINI
+        sync: false
+
+  - type: web
+    name: hireheaven-user
+    runtime: docker
+    dockerfilePath: ./services/user/Dockerfile
+    dockerContext: ./services/user
+    plan: free
+    envVars:
+      - key: PORT
+        value: 5002
+      - key: DB_URL
+        sync: false
+      - key: JWT_SEC
+        sync: false
+      - key: UPLOAD_SERVICE
+        sync: false
+
+  - type: web
+    name: hireheaven-job
+    runtime: docker
+    dockerfilePath: ./services/job/Dockerfile
+    dockerContext: ./services/job
+    plan: free
+    envVars:
+      - key: PORT
+        value: 5003
+      - key: DB_URL
+        sync: false
+      - key: JWT_SEC
+        sync: false
+      - key: UPLOAD_SERVICE
+        sync: false
+      - key: Kafka_Broker
+        sync: false
+      - key: Kafka_Key
+        sync: false
+      - key: Kafka_Secret
+        sync: false
+
+  - type: web
+    name: hireheaven-payment
+    runtime: docker
+    dockerfilePath: ./services/payment/Dockerfile
+    dockerContext: ./services/payment
+    plan: free
+    envVars:
+      - key: PORT
+        value: 5004
+      - key: DB_URL
+        sync: false
+      - key: JWT_SEC
+        sync: false
+      - key: Razorpay_Key
+        sync: false
+      - key: Razorpay_Secret
+        sync: false
