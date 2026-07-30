@@ -1,5 +1,6 @@
 import { Kafka, Producer, Admin } from "kafkajs";
 import dotenv from "dotenv";
+import fs from "fs";
 dotenv.config();
 
 let producer: Producer;
@@ -7,10 +8,26 @@ let admin: Admin;
 
 export const connectKafka = async () => {
   try {
-    const kafka = new Kafka({
-      clientId: "auth-service",
-      brokers: [process.env.Kafka_Broker || "localhost:9092"],
-    });
+    const isAiven =
+  process.env.Kafka_Broker &&
+  !process.env.Kafka_Broker.includes("localhost");
+
+const kafka = new Kafka({
+  clientId: "job-service",
+  brokers: [process.env.Kafka_Broker || "localhost:9092"],
+
+  ...(isAiven && {
+    ssl: {
+      rejectUnauthorized: true,
+      ca: [fs.readFileSync("ca.pem", "utf8")],
+    },
+    sasl: {
+      mechanism: "scram-sha-256",
+      username: process.env.Kafka_Key!,
+      password: process.env.Kafka_Secret!,
+    },
+  }),
+});
 
     admin = kafka.admin();
     await admin.connect();

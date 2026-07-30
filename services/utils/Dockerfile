@@ -21,5 +21,6 @@ COPY package*.json ./
 RUN npm install --only=production
 
 COPY --from=builder /app/dist ./dist
+COPY ca.pem ./ca.pem
 
 CMD [ "node", "dist/index.js" ]
