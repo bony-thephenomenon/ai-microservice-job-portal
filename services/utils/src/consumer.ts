@@ -46,14 +46,18 @@ const kafka = new Kafka({
             message.value?.toString() || "{}"
           );
 
-          await resend.emails.send({
-              from: "HireHeaven <onboarding@resend.dev>",
-              to,
-              subject,
-              html,
+          const { data, error } = await resend.emails.send({
+  from: "HireHeaven <onboarding@resend.dev>",
+  to,
+  subject,
+  html,
 });
 
-          console.log(`Mail has been sent to ${to}`);
+if (error) {
+  throw error;
+}
+
+console.log(`Mail has been sent to ${to}`, data);
         } catch (error) {
           console.log("Failed to send mail", error);
         }
