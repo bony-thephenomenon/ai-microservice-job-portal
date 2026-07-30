@@ -1,9 +1,10 @@
 import { Kafka } from "kafkajs";
-import nodemailer from "nodemailer";
+import { Resend } from "resend";
 import dotenv from "dotenv";
 import fs from "fs";
 
 dotenv.config();
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 export const startSendMailConsumer = async () => {
   try {
@@ -45,22 +46,12 @@ const kafka = new Kafka({
             message.value?.toString() || "{}"
           );
 
-          const transporter = nodemailer.createTransport({
-            host: "smtp.gmail.com",
-            port: 465,
-            secure: true,
-            auth: {
-              user: process.env.SMTP_USER,
-              pass: process.env.SMTP_PASS,
-            },
-          });
-
-          await transporter.sendMail({
-            from: "Hireheaven <no-reply>",
-            to,
-            subject,
-            html,
-          });
+          await resend.emails.send({
+              from: "HireHeaven <onboarding@resend.dev>",
+              to,
+              subject,
+              html,
+});
 
           console.log(`Mail has been sent to ${to}`);
         } catch (error) {
