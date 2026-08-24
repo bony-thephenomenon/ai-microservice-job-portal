@@ -19,7 +19,7 @@ This isn't a CRUD tutorial project — it's five independently deployable backen
 
 ```mermaid
 graph TD
-    FE["Next.js Frontend (Vercel)"]
+    FE["React Frontend (Vercel)"]
 
     FE -->|REST| AUTH["Auth Service :5000"]
     FE -->|REST| USER["User Service :5002"]
@@ -57,7 +57,7 @@ graph TD
 
 | Layer | Technology | Why |
 |---|---|---|
-| Frontend | Next.js 16 (App Router), TypeScript, Tailwind, shadcn/ui | Server + client components, fast iteration |
+| Frontend | React, TypeScript, Tailwind | Server + client components, fast iteration |
 | Backend | Node.js, Express, TypeScript | Consistent language across the stack |
 | Database | Neon (serverless PostgreSQL), raw SQL via `@neondatabase/serverless` | No ORM overhead; each service owns its own tables in a shared instance |
 | Cache / Sessions | Redis (Render Key Value) | Password-reset token storage with TTL |
@@ -119,7 +119,7 @@ Cloudinary-hosted PDFs downloaded with random public IDs instead of a real filen
 
 ```
 job-portal/
-├── frontend/              # Next.js app (Vercel)
+├── frontend/              # React frontend (Vercel)
 ├── services/
 │   ├── auth/               # Registration, login, JWT, forgot-password, Kafka producer
 │   ├── user/                # Profile, resume management, job applications
