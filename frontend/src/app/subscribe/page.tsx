@@ -36,7 +36,7 @@ const SubscriptionPage = () => {
     );
 
     const options = {
-      key: "rzp_test_TInJ6e6VtjkajE", // Replace with your Razorpay key_id
+      key: "rzp_test_TVrw3mCvilC37m", // Replace with your Razorpay key_id
       amount: order.amount, // Amount is in currency subunits. Default currency is INR. Hence, 50000 refers to 50000 paise
       currency: "INR",
       name: "Hire Heaven",
